@@ -21,19 +21,10 @@ Compared to the baseline micrograd-style setup, this repo adds a few pieces that
 - `Value.log()` for differentiable logarithms
 - `Value.softplus()` for a numerically clean logistic-style loss
 - a notebook workflow built around binary classification instead of only toy expression graphs
-- training experiments with learning-rate sweeps, decay, and optimizer-style updates
+- training experiments with learning-rate sweeps, decay, and a hand-rolled Adam optimizer for more efficient training
 
 In practice, the main extension is that the scalar autograd engine is being used to train a real little classifier, not just to show gradients flowing through a handcrafted graph.
 
-## Where this implementation is different
-
-This is not a line-for-line recreation of Karpathy's version. A few notable differences:
-
-- weights are initialized with `random.gauss(0, 0.02)` instead of a wider uniform-style init
-- the network is used as a binary classifier with a `softplus(logit) - y * logit` loss
-- the MLP call path returns lists of `Value`s, even for single-output models, so the notebook grabs the logit with `model(x)[0]`
-- this version includes `log` and `softplus`, while the original micrograd examples lean more on ops like `tanh`
-- the repo is centered around the notebook training workflow, plots, and decision-boundary visualization
 
 ## Usage examples
 
